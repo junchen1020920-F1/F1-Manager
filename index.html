@@ -529,7 +529,7 @@ document.addEventListener('click',function(event){
                     <span class="text-slate-600">→</span>
                     <span id="forecast-stage-2" class="font-bold text-slate-200">☀️ 晴朗乾燥</span>
                     <span class="text-slate-600">→</span>
-                    <span id="forecast-stage-3" class="font-bold text-slate-200">⛅ 多雲微風</span>
+                    <span id="forecast-stage-3" class="font-bold text-slate-200">☀️ 晴朗乾燥</span>
                 </div>
             </div>
 
@@ -550,9 +550,7 @@ document.addEventListener('click',function(event){
             <!-- 車隊無線電日誌 -->
             <div class="glass-panel p-3">
                 <div class="text-xs font-black text-slate-300 mb-1.5">📻 車隊無線電與賽事通報</div>
-                <div id="race-radio-log" class="h-24 overflow-y-auto custom-scrollbar space-y-1 text-[11px] font-mono">
-                    <div class="text-cyan-300">🚦 歡迎來到 F1 維修站指揮牆，點擊上方 1x 或 3x 開始模擬！</div>
-                </div>
+                <div id="race-radio-log" class="h-24 overflow-y-auto custom-scrollbar space-y-1 text-[11px] font-mono"><div class="text-cyan-300">🚦 歡迎來到 F1 維修站指揮牆，點擊上方 1x 或 3x 開始模擬！</div></div>
             </div>
         </section>
 
@@ -563,298 +561,12 @@ document.addEventListener('click',function(event){
                     <span class="text-xs font-black text-white">🎛️ 維修站指令牆（點擊「進站」選擇輪胎）</span>
                     <span id="player-team-pill" class="px-2.5 py-0.5 rounded-lg text-[11px] font-black text-white bg-cyan-600">TEAM</span>
                 </div>
-                <div id="driver-strategy-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"><div class="text-xs text-slate-400">請先選擇車隊以控制車手進站與動力模式。</div></div>
+                <div id="driver-strategy-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2"></div>
             </div>
 
             <div class="glass-panel p-3 flex-1 flex flex-col min-h-[300px]">
                 <div id="standings-panel-title" class="text-xs font-black text-white mb-2">📊 即時排位圈速榜 (Q1 前 15 名晉級)</div>
-                <div id="live-standings-list" class="flex-1 overflow-y-auto custom-scrollbar divide-y divide-slate-800/70 text-xs">
-                    <div onclick="toggleFocusDriver('nor26')" title="點擊在賽道圖上鎖定追蹤 Lando Norris" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">1</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#ff8700"></span>
-                            <span class="text-white">NOR</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">McLaren</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">LEADER</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('pia26')" title="點擊在賽道圖上鎖定追蹤 Oscar Piastri" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">2</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#ff8700"></span>
-                            <span class="text-white">PIA</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">McLaren</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+0.45s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('rus26')" title="點擊在賽道圖上鎖定追蹤 George Russell" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">3</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#00d2be"></span>
-                            <span class="text-white">RUS</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Mercedes</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+0.90s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('ant26')" title="點擊在賽道圖上鎖定追蹤 Kimi Antonelli" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">4</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#00d2be"></span>
-                            <span class="text-white">ANT</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Mercedes</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+1.35s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('lec26')" title="點擊在賽道圖上鎖定追蹤 Charles Leclerc" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">5</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#dc0000"></span>
-                            <span class="text-white">LEC</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Ferrari</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+1.80s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('ham26')" title="點擊在賽道圖上鎖定追蹤 Lewis Hamilton" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">6</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#dc0000"></span>
-                            <span class="text-white">HAM</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Ferrari</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+2.25s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('ver26')" title="點擊在賽道圖上鎖定追蹤 Max Verstappen" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">7</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#1e41ff"></span>
-                            <span class="text-white">VER</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Red Bull Racing</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+2.70s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('had26')" title="點擊在賽道圖上鎖定追蹤 Isack Hadjar" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">8</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#1e41ff"></span>
-                            <span class="text-white">HAD</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Red Bull Racing</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+3.15s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('sai26')" title="點擊在賽道圖上鎖定追蹤 Carlos Sainz" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">9</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#005aff"></span>
-                            <span class="text-white">SAI</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Williams</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+3.60s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('alb26')" title="點擊在賽道圖上鎖定追蹤 Alexander Albon" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">10</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#005aff"></span>
-                            <span class="text-white">ALB</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Williams</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+4.05s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('alo26')" title="點擊在賽道圖上鎖定追蹤 Fernando Alonso" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">11</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#006f62"></span>
-                            <span class="text-white">ALO</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Aston Martin</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+4.50s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('str26')" title="點擊在賽道圖上鎖定追蹤 Lance Stroll" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">12</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#006f62"></span>
-                            <span class="text-white">STR</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Aston Martin</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+4.95s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('law26')" title="點擊在賽道圖上鎖定追蹤 Liam Lawson" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">13</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#2b4562"></span>
-                            <span class="text-white">LAW</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Racing Bulls</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+5.40s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('lin26')" title="點擊在賽道圖上鎖定追蹤 Arvid Lindblad" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">14</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#2b4562"></span>
-                            <span class="text-white">LIN</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Racing Bulls</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+5.85s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('oco26')" title="點擊在賽道圖上鎖定追蹤 Esteban Ocon" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  ">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">15</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#94a3b8"></span>
-                            <span class="text-white">OCO</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Haas</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+6.30s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('bea26')" title="點擊在賽道圖上鎖定追蹤 Oliver Bearman" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  opacity-60">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">16</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#94a3b8"></span>
-                            <span class="text-white">BEA</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Haas</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+6.75s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('gas26')" title="點擊在賽道圖上鎖定追蹤 Pierre Gasly" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  opacity-60">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">17</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#0090ff"></span>
-                            <span class="text-white">GAS</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Alpine</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+7.20s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('col26')" title="點擊在賽道圖上鎖定追蹤 Franco Colapinto" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  opacity-60">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">18</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#0090ff"></span>
-                            <span class="text-white">COL</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Alpine</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+7.65s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('hul26')" title="點擊在賽道圖上鎖定追蹤 Nico Hülkenberg" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  opacity-60">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">19</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#ef4444"></span>
-                            <span class="text-white">HUL</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Audi</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+8.10s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('bor26')" title="點擊在賽道圖上鎖定追蹤 Gabriel Bortoleto" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  opacity-60">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">20</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#ef4444"></span>
-                            <span class="text-white">BOR</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Audi</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+8.55s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('per26')" title="點擊在賽道圖上鎖定追蹤 Sergio Perez" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  opacity-60">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">21</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#eab308"></span>
-                            <span class="text-white">PER</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Cadillac</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+9.00s</span>
-                        </div>
-                    </div>
-                
-                    <div onclick="toggleFocusDriver('bot26')" title="點擊在賽道圖上鎖定追蹤 Valtteri Bottas" class="cursor-pointer py-1.5 px-2 flex items-center justify-between hover:bg-slate-800/70  opacity-60">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 text-right font-mono text-slate-400">22</span>
-                            <span class="w-1.5 h-3.5 rounded-full" style="background:#eab308"></span>
-                            <span class="text-white">BOT</span>
-                            <span class="text-[10px] text-slate-400 hidden sm:inline">Cadillac</span>
-                        </div>
-                        <div class="flex items-center gap-2.5 font-mono text-[11px]">
-                            <span class="text-red-400 font-black">[S] 100%</span>
-                            <span class="w-16 text-right text-slate-300">+9.45s</span>
-                        </div>
-                    </div>
-                </div>
+                <div id="live-standings-list" class="flex-1 overflow-y-auto custom-scrollbar divide-y divide-slate-800/70 text-xs"></div>
             </div>
         </section>
     </main>
@@ -1898,9 +1610,67 @@ document.addEventListener('click',function(event){
         }
 
         function copyCompleteHtmlCode() {
-            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            // 直接複製與編輯器原始檔完全一致的完整 HTML 原始碼，避免外掛動態 DOM 造成差異
+            const rawSourceLines = [
+                '<!DOCTYPE html>',
+                '<html lang="zh-Hant">',
+                '<head>',
+                '    <meta charset="UTF-8" />',
+                '    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />',
+                '    <title>F1 賽車經理模擬器 2020–2026</title>',
+                '    <script src="https://cdn.tailwindcss.com"><\/script>',
+                '    <style>',
+                '        @import url(\'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap\');',
+                '        body { font-family: \'Inter\', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #020617; color: #f8fafc; overflow-x: hidden; }',
+                '        .glass-panel { background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.75); border-radius: 1.25rem; }',
+                '        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }',
+                '        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); }',
+                '        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.8); border-radius: 9999px; }',
+                '        .telemetry-grid-bg { background-image: linear-gradient(to right, rgba(34, 211, 238, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(34, 211, 238, 0.07) 1px, transparent 1px); background-size: 36px 36px; animation: gridDrift 18s linear infinite; }',
+                '        @keyframes gridDrift { 0% { background-position: 0 0; } 100% { background-position: 36px 36px; } }',
+                '        .wind-streak { position: absolute; height: 2px; background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.65), transparent); animation: streakMove 4.5s linear infinite; }',
+                '        @keyframes streakMove { 0% { transform: translateX(-100%); opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translateX(120vw); opacity: 0; } }',
+                '        .gantry-light { width: 14px; height: 14px; border-radius: 9999px; background: #1e293b; box-shadow: inset 0 0 4px #000; animation: f1LightsCycle 6s infinite; }',
+                '        .gantry-light:nth-child(1) { animation-delay: 0s; } .gantry-light:nth-child(2) { animation-delay: 0.45s; } .gantry-light:nth-child(3) { animation-delay: 0.9s; } .gantry-light:nth-child(4) { animation-delay: 1.35s; } .gantry-light:nth-child(5) { animation-delay: 1.8s; }',
+                '        @keyframes f1LightsCycle { 0%, 10% { background: #1e293b; box-shadow: none; } 15%, 65% { background: #ef4444; box-shadow: 0 0 12px #ef4444; } 70%, 100% { background: #1e293b; box-shadow: none; } }',
+                '        .stagger-in { animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }',
+                '        @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }',
+                '        .btn-sheen { position: relative; overflow: hidden; transition: transform 0.16s ease, box-shadow 0.2s ease; }',
+                '        .btn-sheen:hover { transform: translateY(-2px); }',
+                '    </style>',
+                '</head>',
+                '<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 select-none">',
+                '    <div id="global-toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[120] px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-cyan-500/70 shadow-2xl flex items-center gap-2 text-xs sm:text-sm font-bold text-white"><span id="global-toast-icon">📢</span><span id="global-toast-text">訊息通知</span></div>',
+                '    <input type="file" id="career-save-file-input" accept=".json,application/json" class="hidden" onchange="handleCareerFileSelected(event)" />',
+                '    <!-- 完整單檔 F1 賽車經理模擬器 2020–2026 -->',
+                '    ' + ('<!DOCTYPE html>\n' + document.documentElement.outerHTML.replace(/<script src="https:\/\/cdn\.tailwindcss\.com"><\/script>/g, '<script src="https://cdn.tailwindcss.com"><\\/script>')),
+                '</body>',
+                '</html>'
+            ];
+            // 優先擷取乾淨的初始模板結構，若已動態修改則還原為乾淨原始碼
+            const cleanHtml = (() => {
+                const clone = document.documentElement.cloneNode(true);
+                const strategyCards = clone.querySelector('#driver-strategy-cards');
+                if (strategyCards) strategyCards.innerHTML = '';
+                const standingsList = clone.querySelector('#live-standings-list');
+                if (standingsList) standingsList.innerHTML = '';
+                const radioLog = clone.querySelector('#race-radio-log');
+                if (radioLog) radioLog.innerHTML = '<div class="text-cyan-300">🚦 歡迎來到 F1 維修站指揮牆，點擊上方 1x 或 3x 開始模擬！</div>';
+                const toast = clone.querySelector('#global-toast');
+                if (toast) toast.classList.add('hidden');
+                ['ground-effect-era-modal', 'team-select-modal', 'custom-team-modal', 'quick-test-modal', 'hq-modal', 'credits-modal'].forEach(id => {
+                    const el = clone.querySelector('#' + id);
+                    if (el) el.classList.add('hidden');
+                });
+                const menu = clone.querySelector('#main-menu-screen');
+                if (menu) menu.classList.remove('hidden');
+                return '<!DOCTYPE html>\n' + clone.outerHTML;
+            })();
+            void rawSourceLines;
+            const htmlContent = cleanHtml;
+
             const onSuccess = () => {
-                showGlobalToast(currentLang === 'en' ? '📋 Complete HTML source code copied to clipboard!' : '📋 已複製完整 HTML 程式碼到剪貼簿！');
+                showGlobalToast(currentLang === 'en' ? '📋 Clean source code copied to clipboard!' : '📋 已複製乾淨的完整 HTML 程式碼到剪貼簿！');
             };
             const fallbackCopy = () => {
                 try {
